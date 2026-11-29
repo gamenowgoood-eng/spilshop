@@ -34,7 +34,7 @@ const products = [
 
 const CART_STORAGE_KEY = 'gamenowgood_cart_v2';
 
-// Shipping is charged on every item except the GTA VI offer and the PS5 + GTA VI bundle.
+// Free shipping applies to the entire basket when it contains a PlayStation 5 console or any GTA VI product.
 const EUROPEAN_COUNTRIES = new Set([
   'austria','belgium','bulgaria','croatia','cyprus','czechia','czech republic','denmark',
   'estonia','finland','france','germany','greece','hungary','iceland','ireland','italy',
@@ -43,20 +43,18 @@ const EUROPEAN_COUNTRIES = new Set([
   'uk','great britain'
 ]);
 const CARRIER_PRICES_EUR = { GLS: 8.99, DHL: 11.99, UPS: 13.99, FedEx: 15.99 };
-function isFreeShippingItem(item) {
-  // Free shipping applies only to the GTA VI standalone offer and the PS5 + GTA VI bundle.
-  // Normalize whitespace/case so saved basket entries still match reliably.
-  const name = String(item && item.name || '').trim().replace(/\\s+/g, ' ').toLowerCase();
-  return name === 'gta vi (ps5)' || name === 'ps5 + gta vi bundle';
+function isFreeShippingTrigger(item) {
+  const name = String(item && item.name || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  // A PlayStation 5 console or any GTA VI product unlocks free shipping for the whole basket.
+  // GTA V (PS5) does not qualify by itself.
+  return name === 'playstation 5' || name === 'ps5' || name.includes('gta vi');
 }
 function getProductSubtotal() {
   return cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
 }
 function getShippingCost() {
-  // If every product in the basket is one of the two GTA offers, shipping is free.
-  // If any other product is present, the customer pays the selected carrier rate.
-  const hasChargeableProducts = cart.some(item => !isFreeShippingItem(item));
-  if (!hasChargeableProducts) return 0;
+  // One qualifying product makes shipping free for the entire basket, including mixed baskets.
+  if (cart.some(isFreeShippingTrigger)) return 0;
   const carrier = document.getElementById('shipping-carrier')?.value || 'DHL';
   return CARRIER_PRICES_EUR[carrier] || CARRIER_PRICES_EUR.DHL;
 }
@@ -64,7 +62,8 @@ function refreshShippingUI() {
   const group = document.getElementById('shipping-choice-group');
   const summary = document.getElementById('checkout-shipping-total');
   const country = (document.getElementById('country')?.value || '').trim().toLowerCase();
-  const hasPaidShippingItems = cart.some(item => !isFreeShippingItem(item));
+  const basketQualifiesForFreeShipping = cart.some(isFreeShippingTrigger);
+  const hasPaidShippingItems = !basketQualifiesForFreeShipping;
   const isEurope = EUROPEAN_COUNTRIES.has(country);
   if (group) group.style.display = hasPaidShippingItems ? 'block' : 'none';
   const carrier = document.getElementById('shipping-carrier');
@@ -269,14 +268,14 @@ async function confirmOrder() {
     console.error('EmailJS customer acknowledgement failed:', error);
   }
 
-  // The existing Revolut URL is a fixed payment link and cannot be given this dynamic total.
-  // Stop here rather than redirecting the customer to an incorrect amount.
-  if (customerEmailSent) {
-    alert(`Your order request ${orderNumber} has been sent to the store and an acknowledgement has been emailed to ${values.email}. Payment is not verified yet. Total including shipping: €${total.toFixed(2)}.`);
-  } else {
-    alert(`Your order request ${orderNumber} has been sent to the store, but the customer email could not be sent. Please check the EmailJS customer template. Payment is not verified yet. Total including shipping: €${total.toFixed(2)}.`);
-  }
-
+  // The Revolut link uses Customer sets price, so the customer must enter the exact total manually.
+  // This static site cannot enforce that amount or verify payment automatically.
+  if (checkoutButton) checkoutButton.textContent = 'Redirecting to Revolut…';
+  const emailNotice = customerEmailSent
+    ? `A confirmation email was sent to ${values.email}.`
+    : `The store received the order, but the customer email could not be sent. Please contact support@game-good-now.com.`;
+  alert(`Order ${orderNumber} was received. ${emailNotice}\n\nPlease enter EXACTLY €${total.toFixed(2)} on the Revolut payment page. Your order is not paid until the payment is verified in Revolut.`);
+  window.location.assign(REVOLUT_CHECKOUT_URL);
 }
 
 document.getElementById('year').textContent = new Date().getFullYear();
