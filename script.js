@@ -34,7 +34,6 @@ const products = [
 
 const CART_STORAGE_KEY = 'gamenowgood_cart_v2';
 const CHECKOUT_DRAFT_KEY = 'gamenowgood_checkout_draft_v1';
-const CHECKOUT_FIELD_IDS = ['fname', 'lname', 'email', 'phone', 'address', 'city', 'postal', 'country'];
 
 // Free shipping applies to the entire basket when it contains a PlayStation 5 console or any GTA VI product.
 const EUROPEAN_COUNTRIES = new Set([
@@ -115,6 +114,38 @@ function loadCart() {
 function saveCart() {
   try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch (_) { /* storage may be disabled */ }
 }
+
+// Keep checkout details on this device so Safari can restore them after tab/app switches or reloads.
+const CHECKOUT_FIELD_IDS = ['fname', 'lname', 'email', 'phone', 'address', 'city', 'postal', 'country', 'shipping-carrier'];
+function saveCheckoutDraft() {
+  try {
+    const draft = { active: document.getElementById('checkout-form')?.style.display === 'block', fields: {} };
+    CHECKOUT_FIELD_IDS.forEach(id => {
+      const field = document.getElementById(id);
+      if (field) draft.fields[id] = field.value;
+    });
+    localStorage.setItem(CHECKOUT_DRAFT_KEY, JSON.stringify(draft));
+  } catch (_) { /* local storage may be unavailable */ }
+}
+function restoreCheckoutDraft() {
+  try {
+    const draft = JSON.parse(localStorage.getItem(CHECKOUT_DRAFT_KEY) || 'null');
+    if (!draft || !draft.fields || !cart.length) return;
+    CHECKOUT_FIELD_IDS.forEach(id => {
+      const field = document.getElementById(id);
+      if (field && typeof draft.fields[id] === 'string') field.value = draft.fields[id];
+    });
+    if (draft.active) {
+      document.getElementById('checkout-form').style.display = 'block';
+      document.getElementById('show-checkout').style.display = 'none';
+      openCart();
+      refreshShippingUI();
+    }
+  } catch (_) { /* ignore an invalid saved draft */ }
+}
+function clearCheckoutDraft() {
+  try { localStorage.removeItem(CHECKOUT_DRAFT_KEY); } catch (_) {}
+}
 function money(value) { return `€${Number(value).toFixed(2).replace(/\.00$/, '')}`; }
 function safeText(value) {
   return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -183,44 +214,19 @@ function changeQty(index, delta) {
   updateCart();
   if (!cart.length) resetCheckout();
 }
-function saveCheckoutDraft() {
-  const draft = {};
-  CHECKOUT_FIELD_IDS.forEach(id => {
-    const field = document.getElementById(id);
-    if (field) draft[id] = field.value;
-  });
-  const carrier = document.getElementById('shipping-carrier');
-  if (carrier) draft.shippingCarrier = carrier.value;
-  try { localStorage.setItem(CHECKOUT_DRAFT_KEY, JSON.stringify(draft)); } catch (_) { /* storage may be unavailable */ }
-}
-function restoreCheckoutDraft() {
-  try {
-    const draft = JSON.parse(localStorage.getItem(CHECKOUT_DRAFT_KEY) || 'null');
-    if (!draft || typeof draft !== 'object') return false;
-    CHECKOUT_FIELD_IDS.forEach(id => {
-      const field = document.getElementById(id);
-      if (field && typeof draft[id] === 'string') field.value = draft[id];
-    });
-    const carrier = document.getElementById('shipping-carrier');
-    if (carrier && ['GLS', 'DHL', 'UPS', 'FedEx'].includes(draft.shippingCarrier)) carrier.value = draft.shippingCarrier;
-    return CHECKOUT_FIELD_IDS.some(id => typeof draft[id] === 'string' && draft[id].length > 0);
-  } catch (_) { return false; }
-}
-function clearCheckoutDraft() {
-  try { localStorage.removeItem(CHECKOUT_DRAFT_KEY); } catch (_) { /* storage may be unavailable */ }
-}
 function resetCheckout() {
   document.getElementById('checkout-form').style.display = 'none';
   document.getElementById('show-checkout').style.display = 'block';
+  clearCheckoutDraft();
 }
 function openCart() { document.getElementById('cart-modal').style.display = 'flex'; document.body.classList.add('modal-open'); }
 function closeCart() { document.getElementById('cart-modal').style.display = 'none'; document.body.classList.remove('modal-open'); }
-function clearCart() { cart = []; clearCheckoutDraft(); CHECKOUT_FIELD_IDS.forEach(id => { const field = document.getElementById(id); if (field) field.value = id === 'country' ? 'Denmark' : ''; }); updateCart(); resetCheckout(); }
+function clearCart() { cart = []; updateCart(); resetCheckout(); clearCheckoutDraft(); }
 function showCheckoutForm() {
   if (!cart.length) { alert(({de:'Dein Warenkorb ist leer.',fr:'Votre panier est vide.',zh:'购物车为空。',es:'Tu carrito está vacío.',ar:'سلة التسوق فارغة.',it:'Il carrello è vuoto.'}[currentLanguage] || 'Your basket is empty.')); return; }
   document.getElementById('checkout-form').style.display = 'block';
   document.getElementById('show-checkout').style.display = 'none';
-  refreshShippingUI();
+  saveCheckoutDraft();
 }
 let orderSubmissionInProgress = false;
 
@@ -237,9 +243,16 @@ async function confirmOrder() {
   }
   if (!cart.length) { alert(({de:'Dein Warenkorb ist leer.',fr:'Votre panier est vide.',zh:'购物车为空。',es:'Tu carrito está vacío.',ar:'سلة التسوق فارغة.',it:'Il carrello è vuoto.'}[currentLanguage] || 'Your basket is empty.')); return; }
 
-  // Open a separate tab directly from the customer's tap. This keeps the shop page
-  // and its saved checkout details available if the customer switches apps/tabs.
-  const paymentTab = window.open('about:blank', '_blank');
+  // Open the payment tab immediately during the tap; iOS Safari may block popups opened after await.
+  let paymentTab = null;
+  try {
+    paymentTab = window.open('about:blank', '_blank');
+    if (paymentTab) {
+      paymentTab.document.title = 'Preparing secure payment';
+      paymentTab.document.body.innerHTML = '<p style="font:16px sans-serif;padding:24px">Preparing your secure Revolut checkout… Please keep this tab open.</p>';
+    }
+  } catch (_) { paymentTab = null; }
+
   const shippingDetails = refreshShippingUI();
   const total = shippingDetails.total;
   const orderNumber = `GGN-${Date.now()}`;
@@ -283,8 +296,8 @@ async function confirmOrder() {
   } catch (error) {
     console.error('EmailJS store notification failed:', error);
     orderSubmissionInProgress = false;
-    if (paymentTab && !paymentTab.closed) paymentTab.close();
     if (checkoutButton) { checkoutButton.disabled = false; checkoutButton.textContent = checkoutButton.dataset.originalText || 'Continue to Revolut'; }
+    if (paymentTab && !paymentTab.closed) paymentTab.close();
     alert('Your order details could not be emailed to the store. Please try again or contact support@game-good-now.com. You have not been redirected to payment.');
     return;
   }
@@ -303,34 +316,35 @@ async function confirmOrder() {
 
   // The Revolut link uses Customer sets price, so the customer must enter the exact total manually.
   // This static site cannot enforce that amount or verify payment automatically.
-  if (checkoutButton) checkoutButton.textContent = 'Opening secure Revolut checkout…';
-  // Prefer the tab opened during the original tap. If the browser blocked pop-ups,
-  // fall back to the same-tab redirect so the customer can still attempt payment.
+  if (checkoutButton) checkoutButton.textContent = 'Redirecting to Revolut…';
+  const emailNotice = customerEmailSent
+    ? `A confirmation email was sent to ${values.email}.`
+    : `The store received the order, but the customer email could not be sent. Please contact support@game-good-now.com.`;
+  alert(`Order ${orderNumber} was received. ${emailNotice}\n\nPlease enter EXACTLY €${total.toFixed(2)} on the Revolut payment page. Your order is not paid until the payment is verified in Revolut.`);
+  // Keep the shop tab alive with its saved form; send Revolut to the new tab.
   if (paymentTab && !paymentTab.closed) {
     paymentTab.location.href = REVOLUT_CHECKOUT_URL;
   } else {
-    window.location.assign(REVOLUT_CHECKOUT_URL);
+    // Popup blockers can prevent a new tab. The saved checkout draft still allows recovery.
+    alert('Your browser blocked the new payment tab. Allow pop-ups for game-good-now.com and press Continue to Revolut again. Your details are saved.');
+    orderSubmissionInProgress = false;
+    if (checkoutButton) { checkoutButton.disabled = false; checkoutButton.textContent = checkoutButton.dataset.originalText || 'Continue to Revolut'; }
+    return;
   }
 }
 
 document.getElementById('year').textContent = new Date().getFullYear();
 CHECKOUT_FIELD_IDS.forEach(id => {
   const field = document.getElementById(id);
-  if (!field) return;
-  field.addEventListener('input', () => { saveCheckoutDraft(); if (id === 'country') refreshShippingUI(); });
-  field.addEventListener('change', saveCheckoutDraft);
+  if (field) {
+    field.addEventListener('input', () => { saveCheckoutDraft(); if (id === 'country') refreshShippingUI(); });
+    field.addEventListener('change', () => { saveCheckoutDraft(); if (id === 'country' || id === 'shipping-carrier') refreshShippingUI(); });
+  }
 });
-document.getElementById('shipping-carrier').addEventListener('change', () => { saveCheckoutDraft(); refreshShippingUI(); });
-
 document.getElementById('lang-select').addEventListener('change', event => applyLanguage(event.target.value));
 document.getElementById('cart-modal').addEventListener('click', event => { if (event.target.id === 'cart-modal') closeCart(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeCart(); });
-const hadCheckoutDraft = restoreCheckoutDraft();
 render();
 updateCart();
 applyLanguage(currentLanguage);
-if (hadCheckoutDraft && cart.length) {
-  document.getElementById('checkout-form').style.display = 'block';
-  document.getElementById('show-checkout').style.display = 'none';
-  refreshShippingUI();
-}
+restoreCheckoutDraft();
