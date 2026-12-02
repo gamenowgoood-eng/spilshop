@@ -243,16 +243,6 @@ async function confirmOrder() {
   }
   if (!cart.length) { alert(({de:'Dein Warenkorb ist leer.',fr:'Votre panier est vide.',zh:'购物车为空。',es:'Tu carrito está vacío.',ar:'سلة التسوق فارغة.',it:'Il carrello è vuoto.'}[currentLanguage] || 'Your basket is empty.')); return; }
 
-  // Open the payment tab immediately during the tap; iOS Safari may block popups opened after await.
-  let paymentTab = null;
-  try {
-    paymentTab = window.open('about:blank', '_blank');
-    if (paymentTab) {
-      paymentTab.document.title = 'Preparing secure payment';
-      paymentTab.document.body.innerHTML = '<p style="font:16px sans-serif;padding:24px">Preparing your secure Revolut checkout… Please keep this tab open.</p>';
-    }
-  } catch (_) { paymentTab = null; }
-
   const shippingDetails = refreshShippingUI();
   const total = shippingDetails.total;
   const orderNumber = `GGN-${Date.now()}`;
@@ -321,16 +311,9 @@ async function confirmOrder() {
     ? `A confirmation email was sent to ${values.email}.`
     : `The store received the order, but the customer email could not be sent. Please contact support@game-good-now.com.`;
   alert(`Order ${orderNumber} was received. ${emailNotice}\n\nPlease enter EXACTLY €${total.toFixed(2)} on the Revolut payment page. Your order is not paid until the payment is verified in Revolut.`);
-  // Keep the shop tab alive with its saved form; send Revolut to the new tab.
-  if (paymentTab && !paymentTab.closed) {
-    paymentTab.location.href = REVOLUT_CHECKOUT_URL;
-  } else {
-    // Popup blockers can prevent a new tab. The saved checkout draft still allows recovery.
-    alert('Your browser blocked the new payment tab. Allow pop-ups for game-good-now.com and press Continue to Revolut again. Your details are saved.');
-    orderSubmissionInProgress = false;
-    if (checkoutButton) { checkoutButton.disabled = false; checkoutButton.textContent = checkoutButton.dataset.originalText || 'Continue to Revolut'; }
-    return;
-  }
+  // Restore the original same-tab Revolut redirect.
+  // Checkout details are saved separately, so they can be restored if the customer returns.
+  window.location.assign(REVOLUT_CHECKOUT_URL);
 }
 
 document.getElementById('year').textContent = new Date().getFullYear();

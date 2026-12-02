@@ -1,14 +1,8 @@
-GAME GOOD NOW — CHECKOUT TAB/PERSISTENCE PATCH
+Game Good Now – Revolut redirect restored
 
-Replace ONLY the existing script.js in your GitHub project with the script.js in this ZIP.
-Do not replace index.html, styles.css, images, or other files.
+This patch contains only script.js and this instruction file.
+Replace the existing script.js in your GitHub project with this script.js.
+Do not replace index.html, styles.css, images, or any other files.
 
-This update:
-- Saves checkout fields locally as the customer types.
-- Restores the checkout form and details after a reload or return to the shop tab.
-- Opens the Revolut checkout in a separate tab directly from the customer's button tap, so the shop tab remains available.
-- If Safari blocks the new tab, it tells the customer to allow pop-ups; it does not silently discard the checkout draft.
-
-Privacy: checkout details are stored in the browser's local storage on that device until the customer clears the basket/reset flow or browser data. Avoid using this on a shared device.
-
-Important limitation: the separate tab preserves the shop form, but Revolut controls its own payment page/session. If the customer leaves, reloads, or closes the Revolut payment page and Revolut expires that session, this static website cannot restore Revolut's internal card/Apple Pay step.
+The payment flow now redirects to the original Revolut checkout in the same tab using the existing Revolut URL. Checkout draft saving remains enabled.
+A real Revolut payment has not been tested as part of this patch.
