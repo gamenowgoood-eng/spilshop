@@ -1,8 +1,8 @@
-Game Good Now – Revolut redirect restored
+Game Good Now – targeted script.js correction
 
-This patch contains only script.js and this instruction file.
-Replace the existing script.js in your GitHub project with this script.js.
-Do not replace index.html, styles.css, images, or any other files.
+Replace only the existing script.js with this file.
+Do not replace index.html, styles.css, images, products, or any other files.
 
-The payment flow now redirects to the original Revolut checkout in the same tab using the existing Revolut URL. Checkout draft saving remains enabled.
-A real Revolut payment has not been tested as part of this patch.
+Correction: removed a stale reference to paymentTab from the EmailJS error handler. The existing Revolut checkout URL and same-tab redirect are unchanged.
+
+Important: this correction removes a JavaScript error in the email-failure path. It does not change or guarantee the behaviour of Revolut's hosted payment session when the customer switches apps or tabs. That part must be diagnosed with Revolut using the payment link/session settings.

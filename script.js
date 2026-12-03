@@ -287,7 +287,6 @@ async function confirmOrder() {
     console.error('EmailJS store notification failed:', error);
     orderSubmissionInProgress = false;
     if (checkoutButton) { checkoutButton.disabled = false; checkoutButton.textContent = checkoutButton.dataset.originalText || 'Continue to Revolut'; }
-    if (paymentTab && !paymentTab.closed) paymentTab.close();
     alert('Your order details could not be emailed to the store. Please try again or contact support@game-good-now.com. You have not been redirected to payment.');
     return;
   }
