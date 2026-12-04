@@ -1,8 +1,9 @@
-Game Good Now – targeted script.js correction
+Game Good Now – update Revolut payment link
 
-Replace only the existing script.js with this file.
-Do not replace index.html, styles.css, images, products, or any other files.
+This ZIP contains only script.js and this instruction file.
+Replace the existing script.js in your GitHub project with this file.
+Do not replace index.html, styles.css, images, or any other files.
 
-Correction: removed a stale reference to paymentTab from the EmailJS error handler. The existing Revolut checkout URL and same-tab redirect are unchanged.
-
-Important: this correction removes a JavaScript error in the email-failure path. It does not change or guarantee the behaviour of Revolut's hosted payment session when the customer switches apps or tabs. That part must be diagnosed with Revolut using the payment link/session settings.
+The Revolut checkout URL has been changed to the new payment link supplied by you.
+All other script.js content is preserved from the latest ZIP you supplied.
+The new payment link has not been tested with a real card or Apple Pay payment.

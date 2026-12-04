@@ -1,7 +1,7 @@
 'use strict';
 
 // Existing Revolut payment destination retained exactly as supplied in the original project.
-const REVOLUT_CHECKOUT_URL = 'https://checkout.revolut.com/pay/34bd909a-12e7-49f8-a393-540bd03d9c2f';
+const REVOLUT_CHECKOUT_URL = 'https://checkout.revolut.com/pay/0fa3e8a5-35bf-4221-9266-b98e817b7224';
 
 const products = [
   { name: "Baldur's Gate 3", price: 54, img: 'IMG_9089.jpg', cat: 'spil' },
@@ -287,6 +287,7 @@ async function confirmOrder() {
     console.error('EmailJS store notification failed:', error);
     orderSubmissionInProgress = false;
     if (checkoutButton) { checkoutButton.disabled = false; checkoutButton.textContent = checkoutButton.dataset.originalText || 'Continue to Revolut'; }
+    if (paymentTab && !paymentTab.closed) paymentTab.close();
     alert('Your order details could not be emailed to the store. Please try again or contact support@game-good-now.com. You have not been redirected to payment.');
     return;
   }
