@@ -4,32 +4,32 @@
 const REVOLUT_CHECKOUT_URL = 'https://checkout.revolut.com/pay/0fa3e8a5-35bf-4221-9266-b98e817b7224';
 
 const products = [
-  { name: "Baldur's Gate 3", price: 54, img: 'IMG_9089.jpg', cat: 'spil' },
-  { name: 'GTA V (PS5)', price: 24.99, img: 'IMG_9087.jpg', cat: 'spil' },
-  { name: 'EA Sports FC 27', price: 67, img: 'IMG_9088.jpg', cat: 'spil' },
-  { name: "Elden Ring Collector's", price: 87, img: 'IMG_9090.jpg', cat: 'spil' },
-  { name: 'UFC 6', price: 60, img: 'IMG_9091.jpg', cat: 'spil' },
-  { name: 'EA Sports FC 26', price: 60, img: 'IMG_9092.jpg', cat: 'spil' },
-  { name: 'The Last of Us Part I', price: 47, img: 'IMG_9093.jpg', cat: 'spil' },
-  { name: 'Uncharted Legacy of Thieves', price: 40, img: 'IMG_9094.jpg', cat: 'spil' },
-  { name: 'Red Dead Redemption', price: 44, img: 'IMG_9095.jpg', cat: 'spil' },
-  { name: '007 First Light', price: 67, img: 'IMG_9096.jpg', cat: 'spil' },
-  { name: 'Mafia: The Old Country', price: 60, img: 'IMG_9097.jpg', cat: 'spil' },
-  { name: 'Far Cry 6', price: 33, img: 'IMG_9098.jpg', cat: 'spil' },
-  { name: 'Battlefield 6', price: 67, img: 'IMG_9099.jpg', cat: 'spil' },
-  { name: 'God of War Ragnarök', price: 54, img: 'IMG_9100.jpg', cat: 'spil' },
-  { name: 'PlayStation 5', price: 539, img: 'IMG_9116.jpg', cat: 'konsol' },
-  { name: 'Xbox Series X', price: 579, img: 'IMG_9117.jpg', cat: 'konsol' },
-  { name: 'Nintendo Switch OLED', price: 335, img: 'switch-oled.jpg', cat: 'konsol' },
-  { name: 'DualSense Controller', price: 74, img: 'dualsense.jpg', cat: 'tilbehor' },
-  { name: 'Xbox Wireless Controller', price: 67, img: 'xbox-controller.jpg', cat: 'tilbehor' },
-  { name: 'Nintendo Switch Pro Controller', price: 80, img: 'switch-pro.jpg', cat: 'tilbehor' },
-  { name: 'Gaming Headset', price: 54, img: 'headset.jpg', cat: 'tilbehor' },
-  { name: 'Controller Charging Station', price: 35, img: 'charging-dock.jpg', cat: 'tilbehor' },
-  { name: 'HDMI Cable 2m', price: 15, img: 'hdmi.jpg', cat: 'tilbehor' },
-  { name: 'USB-C Charging Cable', price: 12, img: 'usbc.jpg', cat: 'tilbehor' },
-  { name: 'Memory Card 1TB', price: 89, img: 'memory.jpg', cat: 'tilbehor' },
-  { name: 'Gaming Mouse', price: 39, img: 'mouse.jpg', cat: 'tilbehor' }
+  { name: "Baldur's Gate 3 – PS5", price: 54, img: 'IMG_9089.jpg', cat: 'spil' },
+  { name: 'Grand Theft Auto V – PS5', price: 24.99, img: 'IMG_9087.jpg', cat: 'spil' },
+  { name: 'EA SPORTS FC 27 – PS5', price: 67, img: 'IMG_9088.jpg', cat: 'spil' },
+  { name: "Elden Ring – samlerudgave (PS5)", price: 87, img: 'IMG_9090.jpg', cat: 'spil' },
+  { name: 'UFC 6 – PS5', price: 60, img: 'IMG_9091.jpg', cat: 'spil' },
+  { name: 'EA SPORTS FC 26 – PS5', price: 60, img: 'IMG_9092.jpg', cat: 'spil' },
+  { name: 'The Last of Us Part I – PS5', price: 47, img: 'IMG_9093.jpg', cat: 'spil' },
+  { name: 'Uncharted: Legacy of Thieves Collection – PS5', price: 40, img: 'IMG_9094.jpg', cat: 'spil' },
+  { name: 'Red Dead Redemption – PS5', price: 44, img: 'IMG_9095.jpg', cat: 'spil' },
+  { name: '007 First Light – PS5', price: 67, img: 'IMG_9096.jpg', cat: 'spil' },
+  { name: 'Mafia: The Old Country – PS5', price: 60, img: 'IMG_9097.jpg', cat: 'spil' },
+  { name: 'Far Cry 6 – PS5', price: 33, img: 'IMG_9098.jpg', cat: 'spil' },
+  { name: 'Battlefield 6 – PS5', price: 67, img: 'IMG_9099.jpg', cat: 'spil' },
+  { name: 'God of War Ragnarök – PS5', price: 54, img: 'IMG_9100.jpg', cat: 'spil' },
+  { name: 'PlayStation 5-konsol', price: 539, img: 'IMG_9116.jpg', cat: 'konsol' },
+  { name: 'Xbox Series X-konsol', price: 579, img: 'IMG_9117.jpg', cat: 'konsol' },
+  { name: 'Nintendo Switch OLED-konsol', price: 335, img: 'switch-oled.jpg', cat: 'konsol' },
+  { name: 'PlayStation 5 DualSense-controller', price: 74, img: 'dualsense.jpg', cat: 'tilbehor' },
+  { name: 'Trådløs Xbox-controller', price: 67, img: 'xbox-controller.jpg', cat: 'tilbehor' },
+  { name: 'Nintendo Switch Pro-controller', price: 80, img: 'switch-pro.jpg', cat: 'tilbehor' },
+  { name: 'Gaming-headset', price: 54, img: 'headset.jpg', cat: 'tilbehor' },
+  { name: 'Opladningsstation til controllere', price: 35, img: 'charging-dock.jpg', cat: 'tilbehor' },
+  { name: 'HDMI-kabel – 2 meter', price: 15, img: 'hdmi.jpg', cat: 'tilbehor' },
+  { name: 'USB-C-opladerkabel', price: 12, img: 'usbc.jpg', cat: 'tilbehor' },
+  { name: 'Hukommelseskort – 1 TB', price: 89, img: 'memory.jpg', cat: 'tilbehor' },
+  { name: 'Gaming-mus', price: 39, img: 'mouse.jpg', cat: 'tilbehor' }
 ];
 
 const CART_STORAGE_KEY = 'gamenowgood_cart_v2';
@@ -48,7 +48,7 @@ function isFreeShippingTrigger(item) {
   const name = String(item && item.name || '').trim().replace(/\s+/g, ' ').toLowerCase();
   // A PlayStation 5 console or any GTA VI product unlocks free shipping for the whole basket.
   // GTA V (PS5) does not qualify by itself.
-  return name === 'playstation 5' || name === 'ps5' || name.includes('gta vi');
+  return name === 'playstation 5' || name === 'ps5' || name.startsWith('playstation 5-konsol') || name.includes('gta vi');
 }
 function getProductSubtotal() {
   return cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
@@ -82,6 +82,24 @@ function refreshShippingUI() {
 }
 
 let cart = loadCart();
+const legacyProductNames = {
+  "Baldur's Gate 3": "Baldur's Gate 3 – PS5", 'GTA V (PS5)': 'Grand Theft Auto V – PS5',
+  'EA Sports FC 27': 'EA SPORTS FC 27 – PS5', "Elden Ring Collector's": 'Elden Ring – samlerudgave (PS5)',
+  'UFC 6': 'UFC 6 – PS5', 'EA Sports FC 26': 'EA SPORTS FC 26 – PS5',
+  'The Last of Us Part I': 'The Last of Us Part I – PS5', 'Uncharted Legacy of Thieves': 'Uncharted: Legacy of Thieves Collection – PS5',
+  'Red Dead Redemption': 'Red Dead Redemption – PS5', '007 First Light': '007 First Light – PS5',
+  'Mafia: The Old Country': 'Mafia: The Old Country – PS5', 'Far Cry 6': 'Far Cry 6 – PS5',
+  'Battlefield 6': 'Battlefield 6 – PS5', 'God of War Ragnarök': 'God of War Ragnarök – PS5',
+  'PlayStation 5': 'PlayStation 5-konsol', 'Xbox Series X': 'Xbox Series X-konsol',
+  'Nintendo Switch OLED': 'Nintendo Switch OLED-konsol', 'DualSense Controller': 'PlayStation 5 DualSense-controller',
+  'Xbox Wireless Controller': 'Trådløs Xbox-controller', 'Nintendo Switch Pro Controller': 'Nintendo Switch Pro-controller',
+  'Gaming Headset': 'Gaming-headset', 'Controller Charging Station': 'Opladningsstation til controllere',
+  'HDMI Cable 2m': 'HDMI-kabel – 2 meter', 'USB-C Charging Cable': 'USB-C-opladerkabel',
+  'Memory Card 1TB': 'Hukommelseskort – 1 TB', 'Gaming Mouse': 'Gaming-mus'
+};
+let cartNamesMigrated = false;
+cart.forEach(item => { if (legacyProductNames[item.name]) { item.name = legacyProductNames[item.name]; cartNamesMigrated = true; } });
+if (cartNamesMigrated) saveCart();
 let activeFilter = 'all';
 const grid = document.getElementById('grid');
 const cartCount = document.getElementById('cart-count');
@@ -161,7 +179,7 @@ function render() {
   list.forEach(product => {
     const card = document.createElement('article');
     card.className = 'card';
-    card.innerHTML = `<div class="product-image-wrap"><img src="${safeText(product.img)}" alt="${safeText(product.name)}" loading="lazy"><span class="product-category">${product.cat === 'spil' ? ({de:'SPIEL',fr:'JEU',zh:'游戏',es:'JUEGO',ar:'لعبة',it:'GIOCO'}[currentLanguage] || 'GAME') : product.cat === 'konsol' ? ({de:'KONSOLE',fr:'CONSOLE',zh:'主机',es:'CONSOLA',ar:'جهاز',it:'CONSOLE'}[currentLanguage] || 'CONSOLE') : ({de:'ZUBEHÖR',fr:'ACCESSOIRE',zh:'配件',es:'ACCESORIO',ar:'إكسسوار',it:'ACCESSORIO'}[currentLanguage] || 'ACCESSORY')}</span></div><div class="product-info"><h3>${safeText(product.name)}</h3><div class="product-bottom"><strong class="price">${money(product.price)}</strong><button class="add-button" type="button" aria-label="${t('addBasket')} ${safeText(product.name)}">＋</button></div><button class="buy-button" type="button">${t('addBasket')}</button></div>`;
+    card.innerHTML = `<div class="product-image-wrap"><img src="${safeText(product.img)}" alt="${safeText(product.name)}" loading="lazy"><span class="product-category">${product.cat === 'spil' ? ({de:'SPIEL',fr:'JEU',zh:'游戏',es:'JUEGO',ar:'لعبة',it:'GIOCO'}[currentLanguage] || 'SPIL TIL PS5') : product.cat === 'konsol' ? ({de:'KONSOLE',fr:'CONSOLE',zh:'主机',es:'CONSOLA',ar:'جهاز',it:'CONSOLE'}[currentLanguage] || 'KONSOL') : ({de:'ZUBEHÖR',fr:'ACCESSOIRE',zh:'配件',es:'ACCESORIO',ar:'إكسسوار',it:'ACCESSORIO'}[currentLanguage] || 'TILBEHØR')}</span></div><div class="product-info"><h3>${safeText(product.name)}</h3><div class="product-bottom"><strong class="price">${money(product.price)}</strong><button class="add-button" type="button" aria-label="${t('addBasket')} ${safeText(product.name)}">＋</button></div><button class="buy-button" type="button">${t('addBasket')}</button></div>`;
     card.querySelector('.add-button').addEventListener('click', () => addDeal(product.name, product.price, 1, product.img));
     card.querySelector('.buy-button').addEventListener('click', () => addDeal(product.name, product.price, 1, product.img));
     grid.appendChild(card);

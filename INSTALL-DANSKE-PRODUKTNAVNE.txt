@@ -1,0 +1,19 @@
+GAME GOOD NOW – DANSKE PRODUKTNAVNE
+
+Denne opdatering indeholder kun script.js og denne vejledning.
+
+INSTALLATION:
+1. Pak ZIP-filen ud.
+2. Åbn dit GitHub-repository.
+3. Find den eksisterende fil script.js i roden af projektet.
+4. Erstat kun script.js med filen fra denne ZIP.
+5. Commit ændringen og vent på, at GitHub Pages publicerer den.
+
+Der skal ikke uploades billeder, index.html, styles.css eller andre filer.
+
+ÆNDRINGER:
+- Produktnavne er gjort danske, hvor det giver mening. Officielle spilnavne og mærker er bevaret.
+- Produktkategorier vises på dansk i standardvisningen: SPIL TIL PS5, KONSOL og TILBEHØR.
+- Eksisterende kurvprodukter med gamle engelske navne opdateres automatisk.
+- PS5-konsollens gratis-fragtregel er tilpasset det nye danske produktnavn.
+- Priser, billeder, produkt-ID/navne til billeder, Revolut-link, fragtpriser og øvrig checkout-kode er ikke tilsigtet ændret.
