@@ -1,0 +1,18 @@
+GAME GOOD NOW – ENGLISH GAME NAMES
+
+This patch updates the active product catalogue in script.js.
+
+INSTALLATION
+1. Extract this ZIP file.
+2. Open your GitHub repository.
+3. Replace the existing script.js in the project root with the script.js from this ZIP.
+4. Commit the change and wait for GitHub Pages to publish.
+
+SCOPE
+- All 14 games in the active catalogue are displayed with English names.
+- Elden Ring's edition wording is changed to "Collector's Edition".
+- The legacy-cart name mapping is updated so saved carts use the same English product name.
+- The GTA VI featured offer and PS5 + GTA VI bundle already use English names and are unchanged.
+
+Prices, images, product order, checkout, Revolut link, shipping, cart logic and styling are otherwise unchanged.
+Only script.js and this instruction file are included.

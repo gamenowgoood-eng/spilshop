@@ -7,7 +7,7 @@ const products = [
   { name: "Baldur's Gate 3 – PS5", price: 54, img: 'IMG_9089.jpg', cat: 'spil' },
   { name: 'Grand Theft Auto V – PS5', price: 24.99, img: 'IMG_9087.jpg', cat: 'spil' },
   { name: 'EA SPORTS FC 27 – PS5', price: 67, img: 'IMG_9088.jpg', cat: 'spil' },
-  { name: "Elden Ring – samlerudgave (PS5)", price: 87, img: 'IMG_9090.jpg', cat: 'spil' },
+  { name: "Elden Ring – Collector\'s Edition (PS5)", price: 87, img: 'IMG_9090.jpg', cat: 'spil' },
   { name: 'UFC 6 – PS5', price: 60, img: 'IMG_9091.jpg', cat: 'spil' },
   { name: 'EA SPORTS FC 26 – PS5', price: 60, img: 'IMG_9092.jpg', cat: 'spil' },
   { name: 'The Last of Us Part I – PS5', price: 47, img: 'IMG_9093.jpg', cat: 'spil' },
@@ -84,7 +84,7 @@ function refreshShippingUI() {
 let cart = loadCart();
 const legacyProductNames = {
   "Baldur's Gate 3": "Baldur's Gate 3 – PS5", 'GTA V (PS5)': 'Grand Theft Auto V – PS5',
-  'EA Sports FC 27': 'EA SPORTS FC 27 – PS5', "Elden Ring Collector's": 'Elden Ring – samlerudgave (PS5)',
+  'EA Sports FC 27': 'EA SPORTS FC 27 – PS5', "Elden Ring Collector's": "Elden Ring – Collector's Edition (PS5)",
   'UFC 6': 'UFC 6 – PS5', 'EA Sports FC 26': 'EA SPORTS FC 26 – PS5',
   'The Last of Us Part I': 'The Last of Us Part I – PS5', 'Uncharted Legacy of Thieves': 'Uncharted: Legacy of Thieves Collection – PS5',
   'Red Dead Redemption': 'Red Dead Redemption – PS5', '007 First Light': '007 First Light – PS5',
