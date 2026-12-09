@@ -1,36 +1,10 @@
-GAME GOOD NOW — WEBSITE UPDATE
-================================
+GAME GOOD NOW — PRODUCT CARD TEXT FIX
 
-This patch updates:
-1. All 26 catalogue product names to English.
-2. Existing saved-cart name migration so older Danish cart entries are renamed to the new English product names.
-3. The PlayStation 5 console free-shipping check so it continues to work after the product-name change.
-4. A responsive "Brands in our catalogue" section near the bottom of the homepage.
+This patch updates the PS5 game category badge to read “PS5 GAMES” (with matching translations for the site's other languages) and makes each English product title clearly visible below its cover image.
 
-FILES TO UPLOAD
----------------
-Upload these three files to the ROOT of your existing GitHub Pages repository,
-replacing the files with the same names:
+Upload and replace these three files in the ROOT of your existing GitHub Pages repository:
 - index.html
 - script.js
 - styles.css
 
-Do NOT delete or replace your images, CNAME, policies.html, or other existing files.
-
-PUBLISH
--------
-1. Open your GitHub repository.
-2. Upload/replace the three files above in the repository root.
-3. Commit the changes to the branch used by GitHub Pages (usually main).
-4. Wait for the GitHub Pages deployment to finish.
-5. Open https://game-good-now.com and refresh. On iPhone, close the old tab and open the site again if the old version is cached.
-
-IMPORTANT
----------
-The brand area is titled "Brands in our catalogue", not "Official Partners".
-It uses text wordmarks and includes a clear note that the shop is not claiming
-official endorsement or partnership. This avoids implying agreements that
-have not been confirmed.
-
-This patch does not change product prices, product images, payment URL,
-shipping prices, policies, or checkout form fields.
+Do not delete or replace your images, CNAME, policies, or other existing files. Commit the changes to the branch used by GitHub Pages and wait for deployment to finish. The live website changes only after GitHub Pages deploys the updated files.

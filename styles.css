@@ -160,3 +160,9 @@ html[dir="rtl"] .footer-bottom{direction:rtl}
   .brand-list { justify-content: center; gap: 18px 26px; }
   .brand-wordmark { min-width: 105px; font-size: 1rem; }
 }
+
+
+/* Product cards: keep English game titles clearly visible below the cover art. */
+.product-image-wrap { overflow: hidden; }
+.product-image-wrap img { display: block; min-width: 0; min-height: 0; }
+.product-info h3 { display: block; position: relative; z-index: 1; color: var(--text); min-height: 2.8em; margin: 0 0 10px; line-height: 1.4; overflow-wrap: anywhere; }
