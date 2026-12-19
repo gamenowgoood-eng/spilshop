@@ -1,7 +1,7 @@
 'use strict';
 
 // Existing Revolut payment destination retained exactly as supplied in the original project.
-const REVOLUT_CHECKOUT_URL = 'https://checkout.revolut.com/pay/0fa3e8a5-35bf-4221-9266-b98e817b7224';
+const REVOLUT_CHECKOUT_URL = 'https://checkout.revolut.com/pay/34bd909a-12e7-49f8-a393-540bd03d9c2f';
 
 const products = [
   { name: "Baldur's Gate 3 – PS5", price: 54, img: 'IMG_9089.jpg', cat: 'spil' },
