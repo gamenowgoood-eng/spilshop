@@ -1,0 +1,14 @@
+GAME GOOD NOW — GITHUB UPLOAD
+
+Upload the CONTENTS of this ZIP to the ROOT of your existing GitHub Pages repository.
+
+1. Open your repository on GitHub.
+2. Choose Add file → Upload files.
+3. Extract this ZIP on your device first.
+4. Upload index.html, styles.css, script.js, policies.html, CNAME, and all image files together.
+5. Commit the changes.
+
+Keep all files in the repository root (do not upload an extra enclosing folder).
+The CNAME file is included to preserve the custom domain configuration.
+
+This package includes only files referenced by the website, its styles, scripts, policy page, and required images. It does not configure or verify payment processing or order fulfilment. Test checkout before accepting orders.
